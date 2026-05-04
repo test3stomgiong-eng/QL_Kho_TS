@@ -317,3 +317,33 @@ body {
     text-overflow: ellipsis;
     max-width: 150px;
 }
+
+@media (max-width: 576px) {
+    /* Giảm lề ngoài của container */
+    .container-fluid {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    /* Bỏ lề của card để tận dụng chiều ngang */
+    .card {
+        margin-left: -4px;
+        margin-right: -4px;
+        border-radius: 8px; /* Bo góc nhẹ lại cho xinh */
+    }
+
+    .card-body {
+        padding: 12px; /* Thu nhỏ khoảng cách bên trong card */
+    }
+
+    /* Làm tiêu đề nhỏ lại để không bị chiếm chỗ */
+    h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* Thu nhỏ nút xuất báo cáo */
+    .btn-outline-primary.btn-sm {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+}

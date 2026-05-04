@@ -145,4 +145,65 @@ window.addEventListener("load", function () {
       });
     });
   }
+
+  
 });
+
+function showTransactionDetail(id) {
+    // Giả lập dữ liệu, sau này bạn sẽ lấy từ Database bằng PHP
+    const detail = {
+        id: id,
+        user: "Nguyễn Văn Anh",
+        note: "Nhập lô tôm giống mới từ CP Việt Nam, kiểm tra sức khỏe tốt.",
+        location: "Khu vực bồn chứa A1"
+    };
+
+    Swal.fire({
+        title: `Chi tiết phiếu: ${detail.id}`,
+        html: `
+            <div class="text-start small">
+                <p><strong>Người thực hiện:</strong> ${detail.user}</p>
+                <p><strong>Vị trí kho:</strong> ${detail.location}</p>
+                <hr>
+                <p><strong>Ghi chú:</strong> ${detail.note}</p>
+            </div>
+        `,
+        icon: 'info',
+        confirmButtonText: 'Đóng',
+        confirmButtonColor: '#0d6efd'
+    });
+}
+
+function confirmStockOut() {
+    const select = document.getElementById('product-select');
+    const qtyInput = document.getElementById('out-quantity');
+    
+    if (!select.value || !qtyInput.value) {
+        Swal.fire('Lỗi', 'Vui lòng chọn sản phẩm và nhập số lượng!', 'error');
+        return;
+    }
+
+    // Giả sử lấy số lượng tồn từ thuộc tính data-stock của option đã chọn
+    const selectedOption = select.options[select.selectedIndex];
+    const stock = parseInt(selectedOption.getAttribute('data-stock'));
+    const outQty = parseInt(qtyInput.value);
+
+    if (outQty > stock) {
+        Swal.fire('Cảnh báo', `Số lượng xuất (${outQty}) vượt quá tồn kho (${stock})!`, 'warning');
+    } else {
+        Swal.fire({
+            title: 'Xác nhận xuất kho?',
+            text: `Hệ thống sẽ trừ ${outQty} sản phẩm khỏi kho hàng.`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545', // Màu đỏ cho nút xuất
+            confirmButtonText: 'Đồng ý xuất',
+            cancelButtonText: 'Hủy'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire('Thành công', 'Hàng đã được xuất kho thành công!', 'success');
+                // Chuyển hướng hoặc xử lý tiếp ở đây
+            }
+        });
+    }
+}

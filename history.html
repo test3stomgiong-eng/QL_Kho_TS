@@ -46,8 +46,8 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="#" class="nav-link py-1 opacity-75">
-                                    <i class="bi bi-arrow-down-circle"></i> Lịch sử Nhập
+                                <a href="history.html" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-arrow-down-circle"></i> Lịch sử Nhập/Xuất hàng
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -88,13 +88,15 @@
             </div>
         </nav>
 
-        <div class="container-fluid p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="container-fluid p-2 p-md-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
                 <div>
-                    <h4 class="fw-bold mb-1">Lịch sử biến động kho</h4>
-                    <p class="text-muted small">Theo dõi chi tiết các giao dịch nhập và xuất hàng hóa</p>
+                    <h4 class="fw-bold mb-1">Lịch sử biến động</h4>
+                    <p class="text-muted small mb-0">Theo dõi nhập và xuất</p>
                 </div>
-                <button class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i> Xuất báo cáo</button>
+                <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download"></i> <span class="d-none d-sm-inline">Xuất</span>
+                </button>
             </div>
 
             <!-- BỘ LỌC THÔNG MINH -->
@@ -128,7 +130,7 @@
             <!-- BẢNG NHẬT KÝ GỘP CHUNG -->
             <div class="card border-0 shadow-sm">
                 <div class="table-responsive">
-                    <table class="table table-hover table-striped align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light">
                             <tr>
                                 <th>Thời gian</th>
@@ -136,32 +138,38 @@
                                 <th>Mã phiếu</th>
                                 <th>Sản phẩm</th>
                                 <th class="text-end">Số lượng</th>
-                                <th class="text-end">Tồn cuối</th>
-                                <th>Người thực hiện</th>
+                                <th class="text-center">Chi tiết</th> <!-- Thay đổi tiêu đề cột -->
                             </tr>
                         </thead>
                         <tbody>
                             <!-- Dòng Nhập Kho -->
                             <tr>
                                 <td><small>03/05/2026 14:20</small></td>
-                                <td><span class="badge bg-success-subtle text-success"><i
-                                            class="bi bi-arrow-down-left"></i> NHẬP</span></td>
-                                <td><span class="fw-medium">PN-2026-001</span></td>
-                                <td class="text-truncate" style="max-width: 200px;">Tôm thẻ chân trắng CP P15</td>
+                                <td><span class="badge bg-success-subtle text-success">NHẬP</span></td>
+                                <td><span class="fw-medium">PN-001</span></td>
+                                <td class="text-truncate" style="max-width: 150px;">Tôm thẻ CP P15</td>
                                 <td class="text-end fw-bold text-success">+ 1.000</td>
-                                <td class="text-end fw-bold">2.400</td>
-                                <td>Nguyễn Văn A</td>
+                                <td class="text-center">
+                                    <!-- Nút xem chi tiết -->
+                                    <button class="btn btn-sm btn-light border shadow-sm text-primary"
+                                        onclick="showTransactionDetail('PN-001')">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </button>
+                                </td>
                             </tr>
                             <!-- Dòng Xuất Kho -->
                             <tr>
                                 <td><small>02/05/2026 09:15</small></td>
-                                <td><span class="badge bg-danger-subtle text-danger"><i
-                                            class="bi bi-arrow-up-right"></i> XUẤT</span></td>
-                                <td><span class="fw-medium">PX-2026-042</span></td>
-                                <td class="text-truncate" style="max-width: 200px;">Men vi sinh Eco-Pro</td>
+                                <td><span class="badge bg-danger-subtle text-danger">XUẤT</span></td>
+                                <td><span class="fw-medium">PX-042</span></td>
+                                <td class="text-truncate" style="max-width: 150px;">Men vi sinh Eco</td>
                                 <td class="text-end fw-bold text-danger">- 50</td>
-                                <td class="text-end fw-bold">120</td>
-                                <td>Trần Thị B</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-light border shadow-sm text-primary"
+                                        onclick="showTransactionDetail('PX-042')">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
