@@ -134,16 +134,29 @@
                 <div class="col-lg-5">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="fw-bold mb-3 text-uppercase small text-muted">Thông tin khách hàng</h6>
-                            <div class="input-group mb-3">
-                                <span class="input-group-text bg-white border-end-0"><i
-                                        class="bi bi-person-search"></i></span>
-                                <input type="text" id="cus-search" class="form-control border-start-0 ps-0 shadow-none"
-                                    placeholder="Tìm theo tên, số điện thoại...">
+                            <h6 class="fw-bold mb-3 small text-muted">THÔNG TIN KHÁCH HÀNG</h6>
+
+                            <!-- Ô tìm kiếm và kết quả -->
+                            <div class="position-relative mb-3">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white border-end-0"><i
+                                            class="bi bi-search text-muted"></i></span>
+                                    <input type="text" id="search-customer"
+                                        class="form-control border-start-0 shadow-none"
+                                        placeholder="Tìm tên hoặc số điện thoại...">
+                                </div>
+
+                                <!-- Danh sách kết quả/nút thêm mới hiện ra ở đây -->
+                                <div id="customer-results" class="list-group position-absolute w-100 shadow-lg d-none"
+                                    style="z-index: 1050; top: 100%;"></div>
                             </div>
-                            <div id="cus-info" class="text-center py-5 text-muted border rounded-3 border-dashed">
-                                <i class="bi bi-person-x display-6"></i>
-                                <p class="small mt-2 mb-0">Chưa có thông tin khách hàng</p>
+
+                            <!-- Vùng hiển thị thông tin khách hàng đã chọn -->
+                            <div id="selected-customer-area">
+                                <div class="text-center py-4 text-muted border rounded bg-light border-dashed">
+                                    <i class="bi bi-person-plus display-6"></i>
+                                    <p class="small mt-2 mb-0">Chưa có thông tin khách hàng</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -218,13 +231,25 @@
                                 </select>
                             </div>
                             <!-- Trong phần THÔNG TIN BỔ SUNG -->
-                            <div class="mb-0">
-                                <label class="small fw-bold mb-1 text-muted">Hình thức thanh toán</label>
-                                <!-- Tìm đến phần hình thức thanh toán và sửa lại như sau -->
-                                <select id="payment-method" class="form-select shadow-none">
-                                    <option value="Tiền mặt">Tiền mặt</option>
-                                    <option value="Chuyển khoản">Chuyển khoản</option>
-                                </select>
+                            <!-- Thay thế phần chọn hình thức thanh toán cũ -->
+                            <div class="mb-3">
+                                <label class="small fw-bold mb-2 text-muted d-block">Hình thức thanh toán</label>
+                                <div class="d-flex gap-2">
+                                    <input type="radio" class="btn-check" name="pay-method" id="pay-cash"
+                                        value="Tiền mặt" checked>
+                                    <label class="btn btn-outline-primary btn-sm flex-fill" for="pay-cash">Tiền
+                                        mặt</label>
+
+                                    <input type="radio" class="btn-check" name="pay-method" id="pay-vietqr"
+                                        value="VietQR">
+                                    <label class="btn btn-outline-primary btn-sm flex-fill"
+                                        for="pay-vietqr">VietQR</label>
+
+                                    <input type="radio" class="btn-check" name="pay-method" id="pay-vnpay"
+                                        value="VNPay">
+                                    <label class="btn btn-outline-primary btn-sm flex-fill"
+                                        for="pay-vnpay">VNPay</label>
+                                </div>
                             </div>
                         </div>
                     </div>
