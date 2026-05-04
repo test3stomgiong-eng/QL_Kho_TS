@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QL Kho Thủy Sản</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="logo-area text-white">
+            <h4 class="fw-bold mb-0"><i class="bi bi-water text-info me-2"></i>AQUA GEN</h4>
+            <small class="text-muted" style="color: #ffffff !important;">Hệ thống quản lý</small>
+        </div>
+
+        <div class="mt-4">
+            <ul class="nav flex-column">
+                <!-- 1. TRANG CHỦ -->
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="bi bi-speedometer2"></i> Trang chủ
+                    </a>
+                </li>
+
+                <!-- 2. QUẢN LÝ KHO (CÓ PHÂN CẤP) -->
+                <li class="nav-item">
+                    <a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                        href="#inventorySubmenu" role="button">
+                        <span><i class="bi bi-box-seam"></i> Quản lý Kho</span>
+                        <i class="bi bi-chevron-down small"></i>
+                    </a>
+                    <div class="collapse show" id="inventorySubmenu">
+                        <ul class="nav flex-column ms-4 small">
+                            <li class="nav-item">
+                                <a href="inventory.html" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-list-ul"></i> Danh mục kho
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-arrow-down-circle"></i> Lịch sử Nhập
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-arrow-up-circle"></i> Lịch sử Xuất
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- 3. NHÂN SỰ -->
+                <li class="nav-item">
+                    <a href="staff.html" class="nav-link">
+                        <i class="bi bi-person-badge"></i> Nhân sự
+                    </a>
+                </li>
+
+                <!-- 4. HỢP ĐỒNG -->
+                <li class="nav-item">
+                    <a href="contracts.html" class="nav-link">
+                        <i class="bi bi-file-earmark-check"></i> Hợp đồng
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mở đầu khu vực nội dung chính -->
+    <div id="main-content">
+        <!-- Thanh Menu cho Mobile (Sticky Top) -->
+        <nav class="navbar navbar-light bg-white mb-3 shadow-sm rounded d-lg-none sticky-top">
+            <div class="container-fluid">
+                <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                    <i class="bi bi-list"></i> Menu
+                </button>
+                <span class="navbar-brand mb-0 h1" style="font-size: 1rem;">Tôm Giống AQUA GEN</span>
+            </div>
+        </nav>
+        <!-- MAIN CONTENT -->
+        <div class="container-fluid p-0">
+            <!-- TIÊU ĐỀ -->
+            <div
+                class="d-flex justify-content-between align-items-center mb-4 flex-wrap bg-white p-3 rounded shadow-sm border-start border-info border-4">
+                <div>
+                    <h3 class="fw-bold text-dark mb-0">Quản lý Cấu trúc Danh mục</h3>
+                    <p class="text-muted small mb-0">Thiết lập các nhóm cha và các dòng sản phẩm con</p>
+                </div>
+                <button class="btn btn-info btn-sm text-white px-3 shadow-sm" data-bs-toggle="modal"
+                    data-bs-target="#modalAddCategory">
+                    <i class="bi bi-plus-square me-1"></i> Thêm danh mục mới
+                </button>
+            </div>
+
+            <div class="row g-4">
+                <!-- BÊN TRÁI: DANH MỤC CHÍNH -->
+                <div class="col-lg-5">
+                    <div class="card stat-card border-0 shadow-sm p-4">
+                        <h5 class="fw-bold mb-4 text-dark"><i class="bi bi-folder2-open me-2"></i>Danh mục chính (Cha)
+                        </h5>
+                        <div class="list-group list-group-flush">
+                            <div
+                                class="list-group-item d-flex justify-content-between align-items-center bg-light border-0 rounded mb-2">
+                                <div>
+                                    <span class="fw-bold">Con giống</span>
+                                    <div class="extra-small text-muted">Mã: SEEDS</div>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-secondary border-0"><i
+                                            class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger border-0"><i
+                                            class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                            <div
+                                class="list-group-item d-flex justify-content-between align-items-center border-0 rounded mb-2 shadow-sm border-start border-primary border-3">
+                                <div>
+                                    <span class="fw-bold text-primary">Thuốc & Hóa chất</span>
+                                    <div class="extra-small text-muted">Mã: MEDS</div>
+                                </div>
+                                <span class="badge bg-primary rounded-pill">Đang chọn</span>
+                            </div>
+                            <div
+                                class="list-group-item d-flex justify-content-between align-items-center bg-light border-0 rounded mb-2">
+                                <div>
+                                    <span class="fw-bold">Thức ăn</span>
+                                    <div class="extra-small text-muted">Mã: FEEDS</div>
+                                </div>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-secondary border-0"><i
+                                            class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger border-0"><i
+                                            class="bi bi-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BÊN PHẢI: DÒNG SẢN PHẨM CON -->
+                <div class="col-lg-7">
+                    <div class="card stat-card border-0 shadow-sm p-4">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5 class="fw-bold text-dark">
+                                <i class="bi bi-diagram-3 me-2"></i>Dòng sản phẩm thuộc: <span
+                                    class="text-primary">Thuốc & Hóa chất</span>
+                            </h5>
+                            <button class="btn btn-outline-primary btn-sm px-3" data-bs-toggle="modal"
+                                data-bs-target="#modalAddSubCategory">
+                                <i class="bi bi-plus-lg"></i> Thêm dòng con
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle border-top">
+                                <thead>
+                                    <tr class="small text-muted text-uppercase">
+                                        <th>Tên dòng sản phẩm</th>
+                                        <th>Số lượng SP hiện có</th>
+                                        <th class="text-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><i class="bi bi-arrow-return-right me-2 text-muted"></i>Kháng sinh</td>
+                                        <td>12 mặt hàng</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-light border"><i
+                                                    class="bi bi-pencil-square"></i></button>
+                                            <button class="btn btn-sm btn-light border text-danger"><i
+                                                    class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="bi bi-arrow-return-right me-2 text-muted"></i>Men vi sinh</td>
+                                        <td>25 mặt hàng</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-light border"><i
+                                                    class="bi bi-pencil-square"></i></button>
+                                            <button class="btn btn-sm btn-light border text-danger"><i
+                                                    class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="bi bi-arrow-return-right me-2 text-muted"></i>Vitamin & Khoáng
+                                        </td>
+                                        <td>08 mặt hàng</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-light border"><i
+                                                    class="bi bi-pencil-square"></i></button>
+                                            <button class="btn btn-sm btn-light border text-danger"><i
+                                                    class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL THÊM DANH MỤC CHÍNH -->
+        <div class="modal fade" id="modalAddCategory" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title">Thêm danh mục chính</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Tên danh mục (Cha)</label>
+                            <input type="text" class="form-control shadow-none" placeholder="Ví dụ: Máy móc thiết bị">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Mã định danh (ID Code)</label>
+                            <input type="text" class="form-control shadow-none" placeholder="Ví dụ: EQUIP">
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-primary px-4">Lưu danh mục</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL THÊM DÒNG SẢN PHẨM CON -->
+        <div class="modal fade" id="modalAddSubCategory" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title"><i class="bi bi-diagram-3 me-2"></i>Thêm dòng sản phẩm con</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Thuộc danh mục chính</label>
+                                <!-- Ô này nên để disabled vì mình đang đứng ở danh mục nào thì thêm cho danh mục đó -->
+                                <input type="text" class="form-control bg-light" id="parentCategoryName"
+                                    value="Thuốc & Hóa chất" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Tên dòng sản phẩm mới</label>
+                                <input type="text" class="form-control shadow-none"
+                                    placeholder="Ví dụ: Men vi sinh, Kháng sinh...">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Mô tả ngắn (nếu có)</label>
+                                <textarea class="form-control shadow-none" rows="2"
+                                    placeholder="Ghi chú về dòng sản phẩm này..."></textarea>
+                            </div>
+                            <div class="text-end pt-2">
+                                <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Hủy</button>
+                                <button type="submit" class="btn btn-primary px-4">Lưu dòng sản phẩm</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- END MAIN CONTENT -->
+    </div> <!-- Kết thúc #main-content -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

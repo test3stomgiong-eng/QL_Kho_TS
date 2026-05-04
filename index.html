@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QL Kho Thủy Sản</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <div id="overlay" class="overlay"></div>
+    <nav id="sidebar">
+        <div class="logo-area text-white">
+            <h4 class="fw-bold mb-0"><i class="bi bi-water text-info me-2"></i>AQUA GEN</h4>
+            <small class="text-muted" style="color: #ffffff !important;">Hệ thống quản lý</small>
+        </div>
+
+        <div class="mt-4">
+            <ul class="nav flex-column">
+                <!-- 1. TRANG CHỦ -->
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="bi bi-speedometer2"></i> Trang chủ
+                    </a>
+                </li>
+
+                <!-- 2. QUẢN LÝ KHO (CÓ PHÂN CẤP) -->
+                <li class="nav-item">
+                    <a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                        href="#inventorySubmenu" role="button">
+                        <span><i class="bi bi-box-seam"></i> Quản lý Kho</span>
+                        <i class="bi bi-chevron-down small"></i>
+                    </a>
+                    <div class="collapse show" id="inventorySubmenu">
+                        <ul class="nav flex-column ms-4 small">
+                            <li class="nav-item">
+                                <a href="inventory.html" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-list-ul"></i> Danh mục kho
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-arrow-down-circle"></i> Lịch sử Nhập
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link py-1 opacity-75">
+                                    <i class="bi bi-arrow-up-circle"></i> Lịch sử Xuất
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- 3. NHÂN SỰ -->
+                <li class="nav-item">
+                    <a href="staff.html" class="nav-link">
+                        <i class="bi bi-person-badge"></i> Nhân sự
+                    </a>
+                </li>
+
+                <!-- 4. HỢP ĐỒNG -->
+                <li class="nav-item">
+                    <a href="contracts.html" class="nav-link">
+                        <i class="bi bi-file-earmark-check"></i> Hợp đồng
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="main-content">
+        <nav class="navbar navbar-light bg-white mb-3 shadow-sm rounded d-lg-none sticky-top">
+            <div class="container-fluid">
+                <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                    <i class="bi bi-list"></i> Menu
+                </button>
+                <span class="navbar-brand mb-0 h1" style="font-size: 1rem;">Tôm Giống AQUA GEN</span>
+            </div>
+        </nav>
+        <!-- 1. THANH ĐIỀU HƯỚNG NHANH & BỘ LỌC -->
+        <div
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap bg-white p-3 rounded shadow-sm border-bottom">
+            <div>
+                <h3 class="fw-bold text-dark mb-0">Hệ thống Điều hành Tổng hợp</h3>
+                <p class="text-muted small mb-0">Dữ liệu hợp nhất: Admin - Kinh doanh - Kho</p>
+            </div>
+            <div class="d-flex gap-2 mt-3 mt-md-0">
+                <div class="input-group input-group-sm">
+                    <select class="form-select border-primary-subtle shadow-none">
+                        <option>Tháng 05/2026</option>
+                        <option>Toàn bộ năm 2026</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm px-3 shadow-sm">Lọc dữ liệu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. HÀNG CHỈ SỐ KPI (ADMIN & GIÁM ĐỐC QUAN TÂM) -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-3 bg-primary text-white">
+                    <small class="opacity-75 d-block mb-1">Doanh thu tổng</small>
+                    <h4 class="fw-bold mb-0">1.250tr</h4>
+                    <small><i class="bi bi-graph-up"></i> +12% mục tiêu</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-3 bg-white border-start border-success border-4">
+                    <small class="text-muted d-block mb-1">Hợp đồng hoàn tất</small>
+                    <h4 class="fw-bold mb-0">48</h4>
+                    <small class="text-success fw-bold">8 HĐ mới tuần này</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-3 bg-white border-start border-warning border-4">
+                    <small class="text-muted d-block mb-1">Cảnh báo tồn kho</small>
+                    <h4 class="fw-bold mb-0 text-danger">05</h4>
+                    <small class="text-muted small">Cần nhập hàng ngay</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-3 bg-white border-start border-info border-4">
+                    <small class="text-muted d-block mb-1">Nhân sự hiện diện</small>
+                    <h4 class="fw-bold mb-0">21/24</h4>
+                    <small class="text-info">3 người vắng mặt</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- 3. KHU VỰC PHÂN TÍCH DOANH SỐ (DÀNH CHO GIÁM ĐỐC) -->
+            <div class="col-xl-8">
+                <div class="card stat-card border-0 shadow-sm p-4 h-100">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-bar-chart-line me-2"></i>Hiệu suất Kinh doanh
+                        </h5>
+                        <div class="small text-muted text-end">Đơn vị: Triệu VNĐ</div>
+                    </div>
+                    <div class="d-flex align-items-end justify-content-between mb-3"
+                        style="height: 180px; padding: 0 10px;">
+                        <div class="bg-primary-subtle rounded-top" style="width: 10%; height: 40%;" title="T2"></div>
+                        <div class="bg-primary-subtle rounded-top" style="width: 10%; height: 60%;" title="T3"></div>
+                        <div class="bg-primary-subtle rounded-top" style="width: 10%; height: 35%;" title="T4"></div>
+                        <div class="bg-primary rounded-top shadow-sm" style="width: 10%; height: 90%;" title="Hôm nay">
+                        </div>
+                        <div class="bg-primary-subtle rounded-top" style="width: 10%; height: 50%;" title="T6"></div>
+                        <div class="bg-primary-subtle rounded-top" style="width: 10%; height: 75%;" title="T7"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted small border-top pt-2">
+                        <span>Thứ 2</span><span>Thứ 3</span><span>Thứ 4</span><span class="text-primary fw-bold">Hôm
+                            nay</span><span>Thứ 6</span><span>Thứ 7</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. KHU VỰC KPI CÁ NHÂN (DÀNH CHO NHÂN VIÊN KINH DOANH) -->
+            <div class="col-xl-4">
+                <div class="card stat-card border-0 shadow-sm p-4 h-100">
+                    <h5 class="fw-bold mb-4 text-info"><i class="bi bi-person-check me-2"></i>Mục tiêu Cá nhân</h5>
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-0">65%</h2>
+                        <small class="text-muted">Hoàn thành chỉ tiêu tháng</small>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>Doanh số (850tr/1.2tỷ)</span><span
+                                class="fw-bold">70%</span></div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1"><span>Số hợp đồng (12/20)</span><span
+                                class="fw-bold">60%</span></div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-info btn-sm w-100 mt-4">+ Tạo Hợp đồng mới</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- 5. QUẢN LÝ VẬN HÀNH KHO (DÀNH CHO THỦ KHO & ADMIN) -->
+            <div class="col-lg-7">
+                <div class="card stat-card border-0 shadow-sm p-4 h-100">
+                    <h5 class="fw-bold mb-4 text-warning"><i class="bi bi-box-seam me-2"></i>Trạng thái Kho Thủy sản
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>SẢN PHẨM</th>
+                                    <th>TỒN KHO</th>
+                                    <th>TRẠNG THÁI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">Tôm giống CP</div><small>Lô: A102</small>
+                                    </td>
+                                    <td>1.500 túi</td>
+                                    <td><span class="badge bg-success-subtle text-success">An toàn</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">Thức ăn tôm thẻ</div><small>Lô: B45</small>
+                                    </td>
+                                    <td>15 bao</td>
+                                    <td><span class="badge bg-danger-subtle text-danger">Sắp hết</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. NHẬT KÝ HỆ THỐNG & NHÂN SỰ (DÀNH CHO ADMIN) -->
+            <div class="col-lg-5">
+                <div class="card stat-card border-0 shadow-sm p-4 h-100">
+                    <h5 class="fw-bold mb-4 text-dark"><i class="bi bi-clock-history me-2"></i>Nhật ký Hệ thống</h5>
+                    <div class="activity-feed">
+                        <div class="d-flex mb-3 border-start border-3 border-primary ps-3">
+                            <div>
+                                <div class="small fw-bold">Admin</div>
+                                <div class="extra-small text-muted">Vừa cập nhật quyền truy cập cho NV mới.</div>
+                                <small class="text-primary">09:15 AM</small>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3 border-start border-3 border-success ps-3">
+                            <div>
+                                <div class="small fw-bold">GĐ Kinh doanh</div>
+                                <div class="extra-small text-muted">Vừa duyệt thanh toán cho HĐ #HD2601.</div>
+                                <small class="text-primary">08:45 AM</small>
+                            </div>
+                        </div>
+                        <div class="d-flex border-start border-3 border-info ps-3">
+                            <div>
+                                <div class="small fw-bold">Thủ kho</div>
+                                <div class="extra-small text-muted">Xác nhận nhập kho lô thức ăn mới.</div>
+                                <small class="text-primary">07:30 AM</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

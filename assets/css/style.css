@@ -1,0 +1,319 @@
+:root {
+  --sidebar-bg: #1a232e;
+  --sidebar-hover: #2c3b4d;
+  --accent-color: #00d2ff;
+  --text-light: #ecf0f1;
+  --text-muted: #ffffff;
+  --body-bg: #f8fafc;
+}
+
+/* === CẤU TRÚC CƠ BẢN === */
+body {
+  background-color: var(--body-bg);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #334155;
+  margin: 0;
+}
+
+/* Sidebar mặc định cho Desktop */
+#sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0; /* Luôn hiện trên máy tính */
+  background: var(--sidebar-bg);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Nội dung chính mặc định cho Desktop */
+#main-content {
+  margin-left: 260px; /* Lùi lại để không bị Sidebar đè */
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+/* === CÁC THÀNH PHẦN CHI TIẾT === */
+#sidebar .logo-area {
+  padding: 25px 20px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+#sidebar .nav-link {
+  color: var(--text-muted);
+  padding: 12px 20px;
+  margin: 4px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  transition: 0.2s;
+  text-decoration: none;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+  background: var(--sidebar-hover);
+  color: #ffffff !important;
+}
+
+#sidebar .nav-link.active {
+  border-left: 4px solid var(--accent-color);
+}
+
+#sidebar .nav-link i {
+  margin-right: 12px;
+  font-size: 1.2rem;
+}
+
+.stat-card {
+  border: none;
+  border-radius: 15px;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* === MÀU SẮC TRẠNG THÁI & BADGE === */
+.bg-primary-subtle {
+  background-color: #e7f1ff !important;
+}
+.bg-success-subtle {
+  background-color: #e6fcf5 !important;
+}
+.bg-danger-subtle {
+  background-color: #fff5f5 !important;
+}
+.bg-info-subtle {
+  background-color: #e3fafc !important;
+}
+.bg-warning-subtle {
+  background-color: #fff9db !important;
+}
+
+.badge.rounded-pill {
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+.progress {
+  background-color: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* === HIỆU ỨNG TƯƠNG TÁC === */
+.table.hover tbody tr:hover {
+  background-color: rgba(0, 210, 255, 0.05);
+  cursor: pointer;
+}
+
+.rounded-t-lg {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.bg-gradient-primary h4 {
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* === RESPONSIVE (MOBILE & TABLET) === */
+@media (max-width: 991.98px) {
+  /* Ẩn sidebar trên mobile */
+  #sidebar {
+    left: -260px;
+    z-index: 2000 !important; /* Đè lên mọi thứ khi mở */
+  }
+
+  #sidebar.active {
+    left: 0;
+  }
+
+  /* Nội dung tràn hết màn hình trên mobile */
+  #main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  /* Sticky Header trên mobile */
+  .sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 1020 !important;
+    margin: -20px -20px 20px -20px; /* Căn chỉnh lại cho sát mép */
+    border-radius: 0 !important;
+  }
+
+  /* Lớp nền đen */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1999 !important;
+    display: none;
+  }
+
+  #sidebar.active + .overlay {
+    display: block;
+  }
+
+  .btn-close-sidebar {
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #main-content {
+    padding: 15px;
+  }
+  .h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Hiệu ứng xoay mũi tên khi mở menu con */
+[data-bs-toggle="collapse"][aria-expanded="true"] .bi-chevron-down {
+  transform: rotate(180deg);
+  transition: 0.3s;
+}
+
+/* Chỉnh khoảng cách cho menu con */
+#sidebar .collapse .nav-link {
+  margin-left: 10px;
+  font-size: 0.9rem;
+}
+
+#sidebar .collapse .nav-link:hover {
+  background: transparent;
+  color: var(--accent-color) !important;
+  opacity: 1 !important;
+}
+.extra-small {
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+/* Ép tiêu đề label xuống dòng nếu quá dài */
+.form-label {
+  white-space: normal; /* Cho phép xuống dòng */
+  line-height: 1.2; /* Thu hẹp khoảng cách dòng */
+  min-height: 1.5rem; /* Giữ chiều cao tối thiểu để các ô đều nhau */
+}
+
+/* Khi màn hình điện thoại/máy tính bảng nhỏ */
+@media (max-width: 768px) {
+  .form-label {
+    font-size: 0.75rem; /* Thu nhỏ cỡ chữ một chút */
+  }
+}
+
+/* Đảm bảo các nút ở cuối trang có chiều cao bằng nhau */
+.d-flex.gap-3 .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px; /* Chiều cao cố định cho nút */
+    min-width: 160px; /* Chiều rộng tối thiểu để không bị quá ngắn */
+}
+
+/* Hiệu ứng khi di chuột qua nút Xóa */
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    color: #dc3545; /* Chuyển sang đỏ nhẹ khi hover */
+    border-color: #dc3545;
+}
+
+/* Chỉ áp dụng trên màn hình nhỏ dưới 768px */
+@media (max-width: 768px) {
+    .table thead th {
+        font-size: 11px; /* Thu nhỏ chữ tiêu đề */
+        white-space: nowrap; /* Ép chữ không được xuống hàng */
+        padding: 8px 4px; /* Thu nhỏ khoảng cách */
+    }
+    
+    .table tbody td {
+        font-size: 12px; /* Thu nhỏ chữ nội dung */
+        padding: 8px 4px;
+    }
+
+    /* Thu nhỏ các badge (như chữ GIỐNG, THUỐC) */
+    .badge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+
+/* Xử lý bảng chuyên nghiệp trên Mobile */
+.table-responsive {
+    border: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table th, .table td {
+    white-space: nowrap; /* Không cho xuống hàng */
+    max-width: 150px;    /* Giới hạn chiều rộng tối đa của ô */
+    overflow: hidden;    /* Ẩn phần dư */
+    text-overflow: ellipsis; /* Hiện dấu ... nếu chữ quá dài */
+    vertical-align: middle;
+}
+
+/* Ưu tiên cho cột Tên Sản Phẩm hiện dài hơn một chút */
+.col-product {
+    max-width: 200px !important;
+}
+
+@media (max-width: 768px) {
+    .table th, .table td {
+        font-size: 13px; /* Thu nhỏ chữ một chút trên mobile */
+        padding: 10px 8px;
+    }
+    
+    /* Thu nhỏ các icon thao tác */
+    .btn-sm {
+        padding: 0.25rem 0.4rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Làm mờ đường kẻ bảng */
+.table-bordered > :not(caption) > * > * {
+    border-width: 1px 0; /* Chỉ giữ đường kẻ ngang nếu muốn thoáng hơn */
+    border-color: rgba(0, 0, 0, 0.05) !important; /* Màu kẻ cực mờ */
+}
+
+/* Màu nền xen kẽ mờ nhẹ (Striped) */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: rgba(0, 0, 0, 0.01); 
+    color: var(--bs-table-striped-color);
+}
+
+/* Hiệu ứng khi di chuột qua dòng (Hover) */
+.table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: rgba(13, 110, 253, 0.04); /* Màu xanh nhạt khi hover */
+    color: inherit;
+}
+
+/* Cắt chữ và hiện dấu ba chấm để bảng không bị vỡ trên Mobile */
+.table td, .table th {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
